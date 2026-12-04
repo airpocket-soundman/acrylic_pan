@@ -73,6 +73,12 @@ Solist-AI では、次の3つを使っています。
 
 メイン画面は `http://127.0.0.1:8780/presentation/index.html`、プレゼンター画面は `http://127.0.0.1:8780/presentation/presenter.html` です。
 
+ヒーローズ・リーグ用のスライドは `-Deck heroes` を付けて開きます(メイン画面 `http://127.0.0.1:8780/heroes/index.html`、プレゼンター画面 `http://127.0.0.1:8780/heroes/presenter.html`)。
+
+```powershell
+.\scripts\run-presentation.ps1 -Deck heroes
+```
+
 現場キャリブレーションは次のコマンドで行います。画面の案内に従って各地点を叩きます。
 
 ```powershell
@@ -92,6 +98,7 @@ C:\ProgramData\anaconda3\python.exe -m pc.acrylic_pan_monitor.calibrate --port C
 | `pc/acrylic_pan_web/` | 実機Web UI（収録・推論表示・楽器・位置推定） |
 | `sim/` | モデル学習、評価実験(CNN・ELM・MLPの比較、ODLの実機実験を含む)、振動シミュレーション |
 | `web/presentation/` | 決勝審査会用のスライド型Webアプリ(メイン画面・プレゼンター画面) |
+| `web/heroes/` | ヒーローズ・リーグ用のスライド(`web/presentation/` の仕組みを共有) |
 | `models/` | 支持方法ごとに保存した学習済みモデル(`scripts/model_snapshot.py`) |
 | `calculix/`、`run-*.ps1` | CalculiX・ソリッドFEMによる振動解析 |
 | `scripts/` | ビルド・書き込み・学習・起動用スクリプト |

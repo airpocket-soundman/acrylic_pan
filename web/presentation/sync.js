@@ -1,7 +1,10 @@
 /* Shares the deck state (slide index, timer, demo source) between the main window and the presenter window.
    BroadcastChannel is the primary path; the storage event covers browsers where it is unavailable. */
 (function () {
-  const KEY = 'solistpan-deck-state-v4';
+  // A deck can set its own storage key, channel and talk time (window.DECK), so two decks never share state.
+  const DECK = window.DECK || {};
+  const KEY = DECK.storageKey || 'solistpan-deck-state-v4';
+  const CHANNEL = DECK.channel || 'solistpan-deck';
   const DEFAULTS = {
     rev: 0,
     index: 0,
@@ -12,7 +15,7 @@
     demoMode: 'live',
     demoUrl: 'http://127.0.0.1:8765/instrument-probability.html?embed=1',
     timer: {running: false, elapsed: 0, startedAt: 0},
-    totalSeconds: 300,
+    totalSeconds: DECK.defaultTotal || 300,
     autoDemo: true,
     demoCommand: {id: 0, action: '', value: ''},
     demoState: {},
@@ -25,7 +28,7 @@
 
   window.DeckSync = function DeckSync(onChange) {
     let state = load();
-    const channel = 'BroadcastChannel' in window ? new BroadcastChannel('solistpan-deck') : null;
+    const channel = 'BroadcastChannel' in window ? new BroadcastChannel(CHANNEL) : null;
 
     function adopt(next) {
       if (!next || typeof next.rev !== 'number' || next.rev <= state.rev) return;

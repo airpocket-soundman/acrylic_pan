@@ -2,6 +2,8 @@
 param(
     [string]$Python = "python",
     [int]$Port = 8780,
+    [ValidateSet("presentation", "heroes")]
+    [string]$Deck = "presentation",
     [switch]$NoBrowser
 )
 
@@ -9,7 +11,7 @@ param(
 # so open the deck through this server rather than as file:// pages.
 $ErrorActionPreference = "Stop"
 $root = Join-Path (Split-Path -Parent $PSScriptRoot) "web"
-$url = "http://127.0.0.1:$Port/presentation/index.html"
+$url = "http://127.0.0.1:$Port/$Deck/index.html"
 Write-Host "Presentation: $url"
 Write-Host "Live demo   : start the instrument server (scripts\run-monitor.ps1) on port 8765 first."
 if (-not $NoBrowser) { Start-Process $url }

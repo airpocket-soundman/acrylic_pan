@@ -172,6 +172,19 @@
   $('next').onclick = () => go(1);
   $('black').onclick = () => sync.set({blackout: !sync.state.blackout});
   $('reset').onclick = () => sync.resetAll();
+  // Opens the slide window (index.html next to this page), on the other screen when the browser can tell where it is.
+  async function openMain() {
+    let features = 'width=1280,height=720';
+    try {
+      if ('getScreenDetails' in window) {
+        const details = await window.getScreenDetails();
+        const other = details.screens.find(screen => screen !== details.currentScreen);
+        if (other) features = `left=${other.availLeft},top=${other.availTop},width=${other.availWidth},height=${other.availHeight}`;
+      }
+    } catch (_) { /* permission denied: place the window by hand */ }
+    window.open('index.html', 'solistpan-main', features);
+  }
+  if ($('openMain')) $('openMain').onclick = openMain;
   function stepBy(delta) {
     const slide = SLIDES[sync.state.index];
     if (!slide.steps) return;

@@ -305,9 +305,9 @@
   document.addEventListener('mousemove', showControls);
   showControls();
 
-  // Click on the slide (not on the live demo) advances; right-click goes back.
+  // Click on the slide (not on the live demo or a video's controls) advances; right-click goes back.
   viewport.addEventListener('click', event => {
-    if (event.target.closest('.demo-layer')) return;
+    if (event.target.closest('.demo-layer, video[controls]')) return;
     go(1);
   });
   viewport.addEventListener('contextmenu', event => { event.preventDefault(); go(-1); });

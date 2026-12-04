@@ -12,7 +12,15 @@
       `<div class="stage-box"><div class="stage${demoClass}">${slide.render(ctx || {})}</div></div>`;
     fit(container);
     const media = container.querySelector('video[data-autoplay]');
-    if (media) media.play().catch(() => { /* needs a user gesture; controls stay available */ });
+    if (media) media.play().catch(() => {
+      // The browser blocks sound until this window gets a click or key press: play muted, unmute on the first one.
+      if (media.muted) return;
+      media.muted = true;
+      media.play().catch(() => {});
+      const unmute = () => { media.muted = false; };
+      window.addEventListener('pointerdown', unmute, {once: true});
+      window.addEventListener('keydown', unmute, {once: true});
+    });
   }
 
   function format(seconds) {
