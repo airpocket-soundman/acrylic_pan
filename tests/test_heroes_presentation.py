@@ -46,7 +46,7 @@ class HeroesPresentationTests(unittest.TestCase):
                 self.assertTrue((HEROES.parent / "presentation" / script).is_file(), script)
 
     def test_deck_keeps_its_own_state(self):
-        self.assertIn("storageKey: 'solistpan-heroes-deck-state-v2'", self.slides)
+        self.assertIn("storageKey: 'solistpan-heroes-deck-state-v3'", self.slides)
 
 
 if __name__ == "__main__":

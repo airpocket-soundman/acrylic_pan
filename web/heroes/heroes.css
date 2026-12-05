@@ -27,6 +27,14 @@
 .sys-layout{display:grid;grid-template-columns:1000px 1fr;gap:64px;align-items:center}
 .sys-fig{margin:0;border-radius:26px;overflow:hidden;background:#eceae4;box-shadow:0 20px 60px #0008}
 .sys-fig img{display:block;width:100%}
+.sys-fig{position:relative}
+.sys-ann{position:absolute;inset:0;width:100%;height:100%}
+.sys-plate{fill:none;stroke:var(--amber);stroke-width:5;stroke-dasharray:16 10;stroke-linejoin:round}
+.sys-sensor{fill:none;stroke:var(--teal);stroke-width:5}
+.sys-arrow{stroke:var(--teal);stroke-width:6;stroke-linecap:round}
+.sys-arrow-head{fill:var(--teal)}
+.sys-tag-bg{fill:#0b1520e6;stroke-width:3}.sys-tag-bg.plate{stroke:var(--amber)}.sys-tag-bg.sensor{stroke:var(--teal)}
+.sys-tag{font-size:28px;font-weight:800;text-anchor:middle}.sys-tag.plate{fill:var(--amber)}.sys-tag.sensor{fill:var(--teal)}
 .sys-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:34px;counter-reset:n}
 .sys-steps li{counter-increment:n;position:relative;padding-left:90px}
 .sys-steps li:before{content:counter(n);position:absolute;left:0;top:0;width:62px;height:62px;border-radius:50%;background:var(--teal);color:#06231f;font-weight:800;font-size:36px;display:grid;place-items:center}
@@ -138,12 +146,19 @@
 .lf-down{text-align:center;font-size:52px;color:var(--muted);line-height:1.25}
 
 /* UI slide: dark shade with three cards, then the video alone */
-.ui-shade{position:absolute;inset:0;z-index:3;background:#05090ecc;transition:opacity 1s ease}
-.ui-over{position:relative;z-index:4;transition:opacity 1s ease}
-.ui-over .s-head{border-bottom-color:#ffffff33}
-.ui-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
-.ui-card{background:#141e29e6;min-height:400px}
-.ui-card h3{font-size:54px;color:var(--amber)}
-.ui-card p{font-size:36px}
-.ui-card.u1,.ui-card.u2{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-[data-step="1"] .ui-card.u1,[data-step="2"] .ui-card.u1,[data-step="2"] .ui-card.u2{opacity:1;transform:none}
+/* Demo slide: the video fills the screen; the three UI points are laid over it one by one, above the video controls. */
+.play-over{position:absolute;left:40px;right:40px;bottom:110px;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;pointer-events:none}
+.play-card{display:flex;flex-direction:column;gap:18px;padding:36px 40px 44px;min-height:330px;border-radius:28px;background:#0b1520eb;border:4px solid #ffffff2e;box-shadow:0 16px 40px #000a;
+  opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease,border-color .6s ease}
+.play-card .num{flex:none;width:76px;height:76px;font-size:44px;margin:0}
+.play-card h3{font-size:62px;white-space:nowrap;color:var(--amber);line-height:1.15}
+.play-card p{font-size:42px;line-height:1.45;margin-top:12px;color:#eef4f8}
+[data-step="1"] .p1,[data-step="2"] .p1,[data-step="2"] .p2,[data-step="3"] .play-card{opacity:1;transform:none}
+[data-step="1"] .p1,[data-step="2"] .p2,[data-step="3"] .p3{border-color:var(--amber)}
+
+/* Closing slide: the play video runs muted behind the thanks. */
+.end-shade{position:absolute;inset:0;z-index:3;background:linear-gradient(90deg,#05090ef2 0%,#05090ecc 45%,#05090e66 100%)}
+.end-text{position:absolute;left:140px;top:50%;transform:translateY(-50%);z-index:4}
+.end-text h1{font-size:150px;line-height:1}
+.end-text .lead{font-size:72px;margin-top:30px;font-weight:700}
+.end-text .foot{font-size:44px;margin-top:40px;color:var(--teal);font-weight:700;letter-spacing:.08em}

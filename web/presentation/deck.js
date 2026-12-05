@@ -12,6 +12,7 @@
       `<div class="stage-box"><div class="stage${demoClass}">${slide.render(ctx || {})}</div></div>`;
     fit(container);
     const media = container.querySelector('video[data-autoplay]');
+    if (media && media.dataset.volume) media.volume = Number(media.dataset.volume);   // e.g. data-volume="0.6"
     if (media) media.play().catch(() => {
       // The browser blocks sound until this window gets a click or key press: play muted, unmute on the first one.
       if (media.muted) return;
